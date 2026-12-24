@@ -1,0 +1,3 @@
+__pycache__/
+*.pyc
+# only STEP and STL are shared as 3D files
