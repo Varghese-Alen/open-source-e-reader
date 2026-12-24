@@ -2,7 +2,7 @@
 
 This e-reader has its own software, made only for it. All of it is public, in the [`software`](../software) folder.
 
-**It was vibe coded.** I described what I wanted in plain words and let the code be written from that, instead of typing it line by line. Automatic tests check it, but nobody has reviewed every line. Read it before you rely on it.
+It was **vibe coded**.
 
 ## What I asked for
 

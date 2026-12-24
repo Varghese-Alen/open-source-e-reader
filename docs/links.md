@@ -22,10 +22,10 @@
 
 ## Used to design it
 
-| Software | Job | Cost | Link |
-|---|---|---|---|
-| Creo Parametric | 3D model of the case | paid | [ptc.com](https://www.ptc.com/en/products/creo/parametric) |
-| FreeCAD | Checks the fit. Opens the STEP files for free | free | [freecad.org](https://www.freecad.org) |
-| KiCad | Circuit and board | free | [kicad.org](https://www.kicad.org) |
-| Freerouting | Draws the board tracks | free | [GitHub](https://github.com/freerouting/freerouting) |
-| Blender | Pictures | free | [blender.org](https://www.blender.org) |
+| Software | Job | Link |
+|---|---|---|
+| Creo Parametric | 3D model of the case | [ptc.com](https://www.ptc.com/en/products/creo/parametric) |
+| FreeCAD | Checks the fit. Opens the STEP files | [freecad.org](https://www.freecad.org) |
+| KiCad | Circuit and board | [kicad.org](https://www.kicad.org) |
+| Freerouting | Draws the board tracks | [GitHub](https://github.com/freerouting/freerouting) |
+| Blender | Pictures | [blender.org](https://www.blender.org) |

@@ -63,12 +63,12 @@ J2 and J3 stay empty. Solder the wires straight into the holes: a pin header is 
 
 ## 4. Software
 
-| Software | Where it runs | Licence | Cost |
-|---|---|---|---|
-| E-reader, in `software/ereader` | On the reader | MIT | free |
-| E-Reader button for Calibre, in `software/calibre_plugin` | In Calibre on your computer | GPL-3.0 | free |
-| [Calibre](https://calibre-ebook.com) | On your computer | GPL-3.0 | free |
-| Raspberry Pi OS Lite, 64-bit | On the reader | open source | free |
+| Software | Where it runs | Licence |
+|---|---|---|
+| E-reader, in `software/ereader` | On the reader | MIT |
+| E-Reader button for Calibre, in `software/calibre_plugin` | In Calibre on your computer | GPL-3.0 |
+| [Calibre](https://calibre-ebook.com) | On your computer | GPL-3.0 |
+| Raspberry Pi OS Lite, 64-bit | On the reader | open source |
 
 ## 5. Tools
 

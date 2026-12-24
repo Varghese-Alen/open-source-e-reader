@@ -57,7 +57,7 @@ Press the power key and the cover of your book fills the screen. E-paper keeps a
 
 ## Its own software
 
-The reader software was made only for this e-reader, and all of it is in the [`software`](software) folder. **It was vibe coded:** I described what I wanted in plain words and let the code be written from that. Automatic tests check it. More in the [notes](docs/software.md).
+The reader software was made only for this e-reader, and all of it is in the [`software`](software) folder. It was **vibe coded**. More in the [notes](docs/software.md).
 
 ### Try it now
 
@@ -91,7 +91,7 @@ You can point it at a folder of books or at your Calibre library. It only reads 
 
 [Calibre](https://calibre-ebook.com/download) · [Raspberry Pi Imager](https://www.raspberrypi.com/software/) · [Python](https://www.python.org/downloads/) · [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) · [Pillow](https://python-pillow.github.io) · [KiCad](https://www.kicad.org) · [FreeCAD](https://www.freecad.org) · [Freerouting](https://github.com/freerouting/freerouting) · [Blender](https://www.blender.org) · [Creo](https://www.ptc.com/en/products/creo/parametric)
 
-3D files are STEP and STL only, so any CAD program opens them.
+3D files are STEP and STL only, so any CAD program opens them. The native Creo files are not included.
 
 ## Licences
 
