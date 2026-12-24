@@ -29,7 +29,6 @@ A 7.8 inch e-paper reader you can print, build and repair. It has five real keys
 | **[Make your own](docs/diy-guide.md)** | the DIY guide, eight steps from parts to a finished reader |
 | **[Software](software)** | all code of the reader and the Calibre button |
 | **[Notes on the software](docs/software.md)** | what it does, how it was made, what is tested |
-| **[Software links](docs/links.md)** | every program used, with download links |
 
 ## What you need
 
@@ -57,7 +56,7 @@ Press the power key and the cover of your book fills the screen. E-paper keeps a
 
 ## Its own software
 
-The reader software was made only for this e-reader, and all of it is in the [`software`](software) folder. It was **vibe coded**. More in the [notes](docs/software.md).
+The e-reader runs a program made only for it. It shows the books, listens to the keys and the dial, receives new books over Wi-Fi and keeps the cover on the screen when it is off. All of it is in the [`software`](software) folder. It was **vibe coded**. More in the [notes](docs/software.md).
 
 ### Try it now
 
@@ -87,9 +86,7 @@ You can point it at a folder of books or at your Calibre library. It only reads 
 | Books sent from real Calibre 9.21 to the reader software | Real battery time |
 | Display driver, against a simulated display board | The real display, and how its ribbon folds |
 
-## Software links
-
-[Calibre](https://calibre-ebook.com/download) · [Raspberry Pi Imager](https://www.raspberrypi.com/software/) · [Python](https://www.python.org/downloads/) · [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) · [Pillow](https://python-pillow.github.io) · [KiCad](https://www.kicad.org) · [FreeCAD](https://www.freecad.org) · [Freerouting](https://github.com/freerouting/freerouting) · [Blender](https://www.blender.org) · [Creo](https://www.ptc.com/en/products/creo/parametric)
+## Files
 
 3D files are STEP and STL only, so any CAD program opens them. The native Creo files are not included.
 

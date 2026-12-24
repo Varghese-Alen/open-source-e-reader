@@ -19,8 +19,6 @@ A step-by-step guide, from an empty table to a finished reader. The case and boa
 | 7 | Put it together | small screwdriver |
 | 8 | Check it, then read | a book |
 
-All software links are in [links.md](links.md).
-
 ## 1. Try the software on your computer
 
 Install [Python](https://www.python.org/downloads/) 3.11 or newer. Download this project with the green Code button on GitHub, then Download ZIP, and unpack it. Open a terminal in the unpacked folder.
