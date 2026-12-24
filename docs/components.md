@@ -25,15 +25,15 @@ Weights are calculated from the model.
 
 | File | Part | Qty | Material | Colour | Weight |
 |---|---|---|---|---|---|
-| ER1_P01_FRONT | Front | 1 | PETG | almond | 36 g |
-| ER1_P02_BACK | Back plate | 1 | PETG | carbon | 51 g |
-| ER1_P03_MIDDLE | Middle plate, holds the display and boards | 1 | PETG | any | 34 g |
-| ER1_P04_KEY_POWER | Power key | 1 | PETG | plum | under 1 g |
-| ER1_P04_KEY_BACK | Back key | 1 | PETG | carbon | under 1 g |
-| ER1_P04_KEY_SELECT | Select key | 1 | PETG | carbon | under 1 g |
-| ER1_P04_KEY_PREV | Previous page key | 1 | PETG | carbon | under 1 g |
-| ER1_P04_KEY_NEXT | Next page key | 1 | PETG | carbon | under 1 g |
-| ER1_P05_DIAL | Scroll dial | 1 | PETG | carbon | 2 g |
+| EREADER_P01_FRONT | Front | 1 | PETG | almond | 36 g |
+| EREADER_P02_BACK | Back plate | 1 | PETG | carbon | 51 g |
+| EREADER_P03_MIDDLE | Middle plate, holds the display and boards | 1 | PETG | any | 34 g |
+| EREADER_P04_KEY_POWER | Power key | 1 | PETG | plum | under 1 g |
+| EREADER_P04_KEY_BACK | Back key | 1 | PETG | carbon | under 1 g |
+| EREADER_P04_KEY_SELECT | Select key | 1 | PETG | carbon | under 1 g |
+| EREADER_P04_KEY_PREV | Previous page key | 1 | PETG | carbon | under 1 g |
+| EREADER_P04_KEY_NEXT | Next page key | 1 | PETG | carbon | under 1 g |
+| EREADER_P05_DIAL | Scroll dial | 1 | PETG | carbon | 2 g |
 
 Settings and other materials are in [materials.md](materials.md).
 
@@ -43,7 +43,7 @@ One board holds the keys, the dial sensor, the USB-C socket, the battery meter a
 
 | File | Use |
 |---|---|
-| `pcb/er1_control_board_gerbers.zip` | Send this to a board factory |
+| `pcb/ereader_control_board_gerbers.zip` | Send this to a board factory |
 | `pcb/bom.csv` | Parts on the board |
 | `pcb/positions.csv` | For a factory that also places the parts |
 | `pcb/schematic.pdf` | Circuit drawing |
@@ -65,8 +65,8 @@ J2 and J3 stay empty. Solder the wires straight into the holes: a pin header is 
 
 | Software | Where it runs | Licence | Cost |
 |---|---|---|---|
-| ER-1 reader, in `software/er1` | On the reader | MIT | free |
-| ER-1 button for Calibre, in `software/calibre_plugin` | In Calibre on your computer | GPL-3.0 | free |
+| E-reader, in `software/ereader` | On the reader | MIT | free |
+| E-Reader button for Calibre, in `software/calibre_plugin` | In Calibre on your computer | GPL-3.0 | free |
 | [Calibre](https://calibre-ebook.com) | On your computer | GPL-3.0 | free |
 | Raspberry Pi OS Lite, 64-bit | On the reader | open source | free |
 

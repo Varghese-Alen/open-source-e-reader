@@ -11,12 +11,12 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).parents[1]), str(Path(__file__).parent)]
 import make_books as make  # noqa: E402
-from er1 import controls, library  # noqa: E402
-from er1.app import KEYS, App  # noqa: E402
-from er1.epub import Epub  # noqa: E402
-from er1.pdf import Pdf  # noqa: E402
-from er1.receiver import Receiver  # noqa: E402
-from er1.type import H, W  # noqa: E402
+from ereader import controls, library  # noqa: E402
+from ereader.app import KEYS, App  # noqa: E402
+from ereader.epub import Epub  # noqa: E402
+from ereader.pdf import Pdf  # noqa: E402
+from ereader.receiver import Receiver  # noqa: E402
+from ereader.type import H, W  # noqa: E402
 
 
 class Case(unittest.TestCase):
@@ -213,7 +213,7 @@ class Hardware(unittest.TestCase):
         except ImportError:
             self.skipTest("numpy is not installed")
         from PIL import Image
-        from er1 import panel
+        from ereader import panel
 
         class Bus:                                       # behaves like the display board
             def __init__(self):

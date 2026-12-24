@@ -12,20 +12,20 @@ ME="$(id -un)"
 sudo apt-get update
 sudo apt-get install -y python3-venv python3-numpy python3-pil python3-spidev python3-smbus2 python3-gpiozero python3-lgpio
 
-mkdir -p "$HOME/er1" "$HOME/.er1" "$HOME/Books"
-cp -r "$HERE/er1" "$HOME/er1/"
-python3 -m venv --system-site-packages "$HOME/er1/venv"
-"$HOME/er1/venv/bin/pip" install pypdfium2
-[ -f "$HOME/.er1/config.json" ] || printf '{"folders": ["~/Books"], "vcom": %s}\n' "$VCOM" > "$HOME/.er1/config.json"
+mkdir -p "$HOME/ereader" "$HOME/.ereader" "$HOME/Books"
+cp -r "$HERE/ereader" "$HOME/ereader/"
+python3 -m venv --system-site-packages "$HOME/ereader/venv"
+"$HOME/ereader/venv/bin/pip" install pypdfium2
+[ -f "$HOME/.ereader/config.json" ] || printf '{"folders": ["~/Books"], "vcom": %s}\n' "$VCOM" > "$HOME/.ereader/config.json"
 
 # buses for the display and the control board; pin 4 keeps the battery connected until the system has stopped
 CONF=/boot/firmware/config.txt
-if ! grep -q "^# ER-1 reader" "$CONF"; then
-    sudo cp "$CONF" "$CONF.before-er1"
+if ! grep -q "^# E-reader" "$CONF"; then
+    sudo cp "$CONF" "$CONF.before-ereader"
     sudo tee -a "$CONF" > /dev/null <<EOF
 
 [all]
-# ER-1 reader
+# E-reader
 gpio=4=op,dh
 dtoverlay=gpio-poweroff,gpiopin=4,active_low=1
 dtparam=spi=on
@@ -33,9 +33,9 @@ dtoverlay=spi0-0cs
 dtparam=i2c_arm=on
 EOF
 fi
-echo i2c-dev | sudo tee /etc/modules-load.d/er1.conf > /dev/null
+echo i2c-dev | sudo tee /etc/modules-load.d/ereader.conf > /dev/null
 
-sed -e "s|@USER@|$ME|" -e "s|@HOME@|$HOME|g" "$HERE/setup/er1.service" | sudo tee /etc/systemd/system/er1.service > /dev/null
+sed -e "s|@USER@|$ME|" -e "s|@HOME@|$HOME|g" "$HERE/setup/ereader.service" | sudo tee /etc/systemd/system/ereader.service > /dev/null
 sudo systemctl daemon-reload
-sudo systemctl enable er1.service
+sudo systemctl enable ereader.service
 echo "Done. Copy books to $HOME/Books, then restart:  sudo reboot"

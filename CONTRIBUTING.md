@@ -4,7 +4,7 @@ Real measurements help the most.
 
 Open an issue with:
 
-- the step number from the [Build and test guide](docs/build-guide.md)
+- the step number from the [DIY guide](docs/diy-guide.md)
 - the result, and how you measured it
 - your display, printer, material and layer height
 - a photo

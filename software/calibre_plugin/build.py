@@ -17,6 +17,6 @@ for i, c in enumerate(("#5A2430", "#23241F", "#23241F")):
 b = io.BytesIO()
 im.resize((128, 128), Image.LANCZOS).save(b, "PNG")
 with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:
-    for n in ("__init__.py", "action.py", "sender.py", "plugin-import-name-er1.txt"):
+    for n in ("__init__.py", "action.py", "sender.py", "plugin-import-name-ereader.txt"):
         z.write(HERE / n, n)
     z.writestr("icon.png", b.getvalue())

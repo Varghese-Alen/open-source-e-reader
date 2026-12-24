@@ -6,17 +6,17 @@ from calibre.gui2.actions import InterfaceAction
 from calibre.gui2.threaded_jobs import ThreadedJob
 from calibre.ptempfile import TemporaryDirectory
 from calibre.utils.config import JSONConfig
-from calibre_plugins.er1.sender import choose, convert, send
+from calibre_plugins.ereader.sender import choose, convert, send
 from qt.core import QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit
 
-prefs = JSONConfig("plugins/er1")
-prefs.defaults["address"] = "http://er1.local:8080"
+prefs = JSONConfig("plugins/ereader")
+prefs.defaults["address"] = "http://ereader.local:8080"
 
 
 class Ask(QDialog):
     def __init__(self, parent, count):
         QDialog.__init__(self, parent)
-        self.setWindowTitle("Send to ER-1")
+        self.setWindowTitle("Send to E-Reader")
         form = QFormLayout(self)
         form.addRow(QLabel(f"{count} book{'s' if count != 1 else ''}. On the reader, open the menu and choose Send books."))
         self.address, self.code = QLineEdit(prefs["address"]), QLineEdit()
@@ -32,7 +32,7 @@ class Ask(QDialog):
 def work(db, ids, address, code, log=None, abort=None, notifications=None):
     """runs in the background; returns (sent titles, problems)"""
     sent, problems = [], []
-    with TemporaryDirectory("_er1") as tmp:
+    with TemporaryDirectory("_ereader") as tmp:
         for i, n in enumerate(ids):
             if abort is not None and abort.is_set():
                 break
@@ -61,31 +61,31 @@ def work(db, ids, address, code, log=None, abort=None, notifications=None):
 
 
 class SendAction(InterfaceAction):
-    name = "Send to ER-1"
-    action_spec = ("Send to ER-1", None, "Send the selected books to the ER-1 e-reader", None)
+    name = "Send to E-Reader"
+    action_spec = ("Send to E-Reader", None, "Send the selected books to the e-reader", None)
     action_type = "current"
 
     def genesis(self):
-        self.qaction.setIcon(get_icons("icon.png", "Send to ER-1"))        # noqa: F821  (given by Calibre)
+        self.qaction.setIcon(get_icons("icon.png", "Send to E-Reader"))        # noqa: F821  (given by Calibre)
         self.qaction.triggered.connect(self.begin)
 
     def begin(self):
         ids = [self.gui.library_view.model().id(r) for r in self.gui.library_view.selectionModel().selectedRows()]
         if not ids:
-            return error_dialog(self.gui, "Send to ER-1", "Select one or more books first.", show=True)
+            return error_dialog(self.gui, "Send to E-Reader", "Select one or more books first.", show=True)
         ask = Ask(self.gui, len(ids))
         if ask.exec() != QDialog.DialogCode.Accepted:
             return
         prefs["address"] = ask.address.text().strip()
-        job = ThreadedJob("er1", f"Send {len(ids)} to ER-1", work, (self.gui.current_db.new_api, ids, prefs["address"], ask.code.text()), {},
+        job = ThreadedJob("ereader", f"Send {len(ids)} to E-Reader", work, (self.gui.current_db.new_api, ids, prefs["address"], ask.code.text()), {},
                           Dispatcher(self.finished), max_concurrent_count=1)
         self.gui.job_manager.run_threaded_job(job)
-        self.gui.status_bar.show_message("Sending to ER-1", 3000)
+        self.gui.status_bar.show_message("Sending to E-Reader", 3000)
 
     def finished(self, job):
         if job.failed:
-            return self.gui.job_exception(job, dialog_title="Send to ER-1")
+            return self.gui.job_exception(job, dialog_title="Send to E-Reader")
         sent, problems = job.result
         if problems:
-            return error_dialog(self.gui, "Send to ER-1", f"{len(sent)} sent, {len(problems)} not sent.", det_msg="\n".join(problems), show=True)
-        info_dialog(self.gui, "Send to ER-1", f"{len(sent)} sent.", show=True, show_copy_button=False)
+            return error_dialog(self.gui, "Send to E-Reader", f"{len(sent)} sent, {len(problems)} not sent.", det_msg="\n".join(problems), show=True)
+        info_dialog(self.gui, "Send to E-Reader", f"{len(sent)} sent.", show=True, show_copy_button=False)

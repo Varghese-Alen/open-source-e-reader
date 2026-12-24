@@ -1,4 +1,4 @@
-# ER-1, an open e-reader
+# Open Source E-Reader
 
 A 7.8 inch e-paper reader you can print, build and repair. It has five real keys, a scroll dial and its own software. It reads PDF and EPUB, and works with Calibre.
 
@@ -22,6 +22,15 @@ A 7.8 inch e-paper reader you can print, build and repair. It has five real keys
 | Books | PDF and EPUB. Calibre converts the rest |
 | Case | nine printed parts, PETG |
 
+## Start here
+
+| | |
+|---|---|
+| **[Make your own](docs/diy-guide.md)** | the DIY guide, eight steps from parts to a finished reader |
+| **[Software](software)** | all code of the reader and the Calibre button |
+| **[Notes on the software](docs/software.md)** | what it does, how it was made, what is tested |
+| **[Software links](docs/links.md)** | every program used, with download links |
+
 ## What you need
 
 | List | What is in it |
@@ -30,7 +39,7 @@ A 7.8 inch e-paper reader you can print, build and repair. It has five real keys
 | [Parts to 3D print](docs/components.md#2-parts-to-3d-print) | nine parts, with weight and colour |
 | [Custom board](docs/components.md#3-custom-board) | files for the board factory |
 | [Print materials](docs/materials.md) | PETG, PLA, ASA, ABS and TPU compared |
-| [Build and test guide](docs/build-guide.md) | wiring, tests and assembly |
+| [DIY guide](docs/diy-guide.md) | testing, printing, wiring and assembly |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/exploded-dark.webp">
@@ -46,23 +55,27 @@ Press the power key and the cover of your book fills the screen. E-paper keeps a
   <img src="media/sleep-light.webp" alt="The reader switched off, showing a book cover">
 </picture>
 
-## Try the software now
+## Its own software
+
+The reader software was made only for this e-reader, and all of it is in the [`software`](software) folder. **It was vibe coded:** I described what I wanted in plain words and let the code be written from that. Automatic tests check it. More in the [notes](docs/software.md).
+
+### Try it now
 
 It runs in a window on any computer with Python 3.11 or newer.
 
 ```
 cd software
 pip install pillow pypdfium2
-python -m er1 --window "path/to/your/books"
+python -m ereader --window "path/to/your/books"
 ```
 
 You can point it at a folder of books or at your Calibre library. It only reads the library and never changes it.
 
 <img src="media/screens.webp" alt="Eight screens: library, page, menu, contents, go to, send books, cover and a PDF page">
 
-## Send books from Calibre
+### Send books from Calibre
 
-`software/ER-1-calibre-plugin.zip` adds an ER-1 button to Calibre. Mark some books, press it, and type the address and code shown on the reader. PDF and EPUB go as they are. Other formats become EPUB first.
+`software/e-reader-calibre-plugin.zip` adds the E-Reader button to Calibre. Mark some books, press it, and type the address and code shown on the reader. PDF and EPUB go as they are. Other formats become EPUB first.
 
 ## What is checked, and what is not
 
@@ -73,6 +86,12 @@ You can point it at a folder of books or at your Calibre library. It only reads 
 | Reader: 16 automatic tests, and 4000 random key presses without a crash | Speed on the Raspberry Pi |
 | Books sent from real Calibre 9.21 to the reader software | Real battery time |
 | Display driver, against a simulated display board | The real display, and how its ribbon folds |
+
+## Software links
+
+[Calibre](https://calibre-ebook.com/download) · [Raspberry Pi Imager](https://www.raspberrypi.com/software/) · [Python](https://www.python.org/downloads/) · [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) · [Pillow](https://python-pillow.github.io) · [KiCad](https://www.kicad.org) · [FreeCAD](https://www.freecad.org) · [Freerouting](https://github.com/freerouting/freerouting) · [Blender](https://www.blender.org) · [Creo](https://www.ptc.com/en/products/creo/parametric)
+
+3D files are STEP and STL only, so any CAD program opens them.
 
 ## Licences
 

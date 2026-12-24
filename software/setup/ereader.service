@@ -1,0 +1,17 @@
+[Unit]
+Description=E-reader
+After=local-fs.target
+
+[Service]
+User=@USER@
+SupplementaryGroups=gpio spi i2c
+WorkingDirectory=@HOME@/ereader
+ExecStart=@HOME@/ereader/venv/bin/python -m ereader
+Restart=on-failure
+RestartSec=3
+SuccessExitStatus=64
+# code 64 means: nobody has used the reader for a while, so switch it off
+ExecStopPost=+/bin/sh -c '[ "$EXIT_STATUS" != 64 ] || systemctl poweroff'
+
+[Install]
+WantedBy=multi-user.target
