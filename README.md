@@ -1,4 +1,4 @@
-# e-reader (Open source)
+# Open source e-reader
 
 A 7.8 inch e-paper reader you can print, build and repair. It has five real keys, a scroll dial and its own software. It reads PDF and EPUB, and works with Calibre.
 

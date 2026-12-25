@@ -1,6 +1,6 @@
 # Notices
 
-e-reader (Open source). Copyright 2026 Alen Mammen Varghese.
+Open source e-reader. Copyright 2026 Alen Mammen Varghese.
 
 The case, the control board, the documents and the pictures are shared under CERN-OHL-P-2.0. See LICENSE.txt. The reader software is shared under the MIT licence. The Calibre plugin is shared under GPL-3.0.
 
