@@ -7,7 +7,7 @@ A 7.8 inch e-paper reader you can print, build and repair. It has five real keys
   <img src="media/hero-light.webp" alt="The reader in almond with a dark scroll dial, four dark keys and a plum power key">
 </picture>
 
-**Status: digital prototype.** The software runs and is tested on a computer. The case and the control board are designed and checked in software. Nobody has built the device yet, so check [what to measure first](docs/measure-first.md).
+**Status: software runs, first build is next.** The case and the control board are designed and checked in software. Before you build, read [what to measure first](docs/measure-first.md).
 
 ## At a glance
 

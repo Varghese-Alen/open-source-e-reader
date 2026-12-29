@@ -1,6 +1,6 @@
 # Make your own e-reader
 
-A step-by-step guide, from an empty table to a finished reader. The case and board are a prototype design that nobody has built yet, so test each step before you start the next.
+A step-by-step guide, from an empty table to a finished reader. You would be building the first one, so test each step before you start the next.
 
 **You should be able to:** use a 3D printer and solder small wires. The board parts are small, so you can let the board factory place them.
 
