@@ -2,6 +2,8 @@
 
 A 7.8 inch e-paper reader you can print, build and repair. It has five real keys, a scroll dial and its own software. It reads PDF and EPUB, and works with Calibre.
 
+**[Project page](https://varghese-alen.github.io/#/project/open-source-e-reader) · [Make your own](docs/diy-guide.md) · [Software](software) · [Download](https://github.com/Varghese-Alen/open-source-e-reader/archive/refs/heads/main.zip)**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/hero-dark.webp">
   <img src="media/hero-light.webp" alt="The reader in almond with a dark scroll dial, four dark keys and a plum power key">
@@ -98,5 +100,7 @@ You can point it at a folder of books or at your Calibre library. It only reads 
 | Reader software | [MIT](software/LICENSE.txt) |
 | Calibre plugin | [GPL-3.0](software/calibre_plugin/LICENSE.txt) |
 | Fonts | SIL Open Font License, texts next to the fonts |
+
+Designed by [Alen Mammen Varghese](https://varghese-alen.github.io).
 
 [Notices](NOTICE.md) · [How to help](CONTRIBUTING.md)
